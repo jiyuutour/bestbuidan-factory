@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Бест Буйдан">
+<title>Бест Буйдан · Үйлдвэрлэл</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#fff}
+  #wrap{position:fixed;inset:0;background:#fff}
+  #app{width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .25s}
+  #app.ready{opacity:1}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;font:500 13px/1.4 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:#5B6877;transition:opacity .25s}
+  #splash img{width:180px;height:auto}
+  #splash .bar{width:160px;height:3px;border-radius:3px;background:linear-gradient(90deg,#02B9EF,#0067AE,#E90007,#F5B335);background-size:200% 100%;animation:mv 1.2s linear infinite}
+  #splash.gone{opacity:0;pointer-events:none}
+  @keyframes mv{to{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){#splash .bar{animation:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <iframe id="app" title="Бест Буйдан — Үйлдвэрлэлийн төлөвлөгөө" allow="clipboard-read; clipboard-write"
+    src="https://script.google.com/macros/s/AKfycbyhBCIVZBHRR6YmeZwzED3PMBwgc4Ppm9QD5Gpb-ejMNEBBCWghavmi9BEFdWAZuO5HMQ/exec"></iframe>
+</div>
+<div id="splash" role="status"><img src="logo.png" alt="Best Buidan"><div class="bar"></div><span>Ачаалж байна…</span></div>
+<script>
+(function(){
+  var KEY="bb-plan-code", f=document.getElementById("app"), sp=document.getElementById("splash");
+  function show(){ f.classList.add("ready"); sp.classList.add("gone"); }
+  f.addEventListener("load", show); setTimeout(show, 8000);
+  // Нэвтрэх кодыг энэ домэйн дээр сануулна (Apps Script-ийн дотор хадгалах боломжгүй).
+  window.addEventListener("message", function(e){
+    if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    var d=e.data; if(!d||typeof d.bb!=="string") return;
+    try{
+      if(d.bb==="set" && typeof d.code==="string" && d.code.length<=64) localStorage.setItem(KEY, d.code);
+      else if(d.bb==="clear") localStorage.removeItem(KEY);
+      else if(d.bb==="get" && e.source) e.source.postMessage({bb:"code", code:localStorage.getItem(KEY)||""}, e.origin);
+    }catch(_){}
+  });
+})();
+</script>
+</body>
+</html>
